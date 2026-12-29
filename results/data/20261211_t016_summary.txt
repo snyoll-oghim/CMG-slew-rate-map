@@ -1,0 +1,215 @@
+T016 Wie 2002 inertia; quick=False; seed=20261210; profile_mode=robust
+beta=0.955316618124509 rad (54.735610317245 deg)
+J_nominal [kg m^2]=[[21400.0, 2100.0, 1800.0], [2100.0, 20100.0, 500.0], [1800.0, 500.0, 5000.0]]
+h0=1000.0 N m s; gimbal_limit=1.0 rad/s; tau_max=1000.0 N m; omega_limit=10.0 deg/s
+KAPPA=0.8695652173913044; ETA=0.8; sigma_star=0.2; sigma_fail=0.02; psi=10.0 deg; rays=19; R_A=1.8894
+DT=0.01 s; WN=0.5 rad/s; XI=0.9; settling=0.1 deg; tail=30.0 s; torque_error_zero <= 0.001 N m
+GSR lambda=0.01 exp(-10.0 det(A A^T)); epsilon=0.01 sin(1.5707963267948966 t_absolute + [0.0, 1.5707963267948966, 3.141592653589793]); envelope_starts=200
+Initial q=(1,0,0,0), omega=0, delta=0, absolute_time=0; with_disturbance=False for all arms.
+Inertia: J_true=(R V) diag(lambda*s) (R V)^T; independent s~U(0.9, 1.1); uniform sphere rotation axis, angle~U(0,3.0) deg, one sample/sequence; reject I1+I2<=I3 using only the per-sequence RNG default_rng([SEED, sequence_id]).
+Inputs: uniform sphere slew axes; angle~U(30.0, 90.0) deg; representative=1 x 10, Monte Carlo=100 x 10.
+Arms=('M', 'M_max', 'A', 'B', 'C', 'CR', 'B_eq', 'C_eq', 'CR_eq'); M/A/B minimize return+reference duration; ties <= 1e-09 s choose larger planning radius. B/B_eq include stay plus six Guo candidates. M_max retains the maximum-cone-radius rule.
+Maneuver RK4 intervals split at t_peak, D-t_peak, D; equal steps <= DT per interval; reference stage times use nextafter interior limits. Reconfiguration integration is unchanged.
+Profile mode: robust
+Profile diagnostics over all rows (finite values only; failure rows retained):
+peak_rate_demand [rad/s]: maximum over maneuver/tail RK stages before saturation; B/B_eq include null motion. sat_time_s [s] excludes reconfiguration.
+B_eq profile_window_overshoot/profile_min_ratio use its selected native B candidate at the flown M cap; predicted_time_s retains the native B selection objective. C-family profile diagnostics are blank. A zero center rate within the cap makes the ratio undefined (NaN).
+M profile diagnostics:
+  peak_rate_demand: median=0.588322533 p10=0.449509898 p90=0.685574136 n=1010 max=7.860637868e-01
+  sat_time_s: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1010 max=0.000000000e+00
+  profile_window_overshoot [h0]: positive_rows=706 max=1.991215163e-03
+  profile_min_ratio: median=0.337679844 p10=0.306004074 p90=0.957845532 n=1010 min=2.916913627e-01
+M_max profile diagnostics:
+  peak_rate_demand: median=0.594540579 p10=0.456703094 p90=0.691091582 n=1010 max=7.979647739e-01
+  sat_time_s: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1010 max=0.000000000e+00
+  profile_window_overshoot [h0]: positive_rows=696 max=1.990988938e-03
+  profile_min_ratio: median=0.338501281 p10=0.311440774 p90=0.980921066 n=1010 min=2.962410338e-01
+A profile diagnostics:
+  peak_rate_demand: median=0.565862747 p10=0.369291917 p90=0.681568016 n=1010 max=7.852811192e-01
+  sat_time_s: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1010 max=0.000000000e+00
+  profile_window_overshoot [h0]: positive_rows=0 max=0.000000000e+00
+  profile_min_ratio: median=1.000000000 p10=0.698755615 p90=1.000000000 n=1010 min=4.076254972e-01
+B profile diagnostics:
+  peak_rate_demand: median=0.654945448 p10=0.444588369 p90=0.922523263 n=1010 max=1.518224306e+00
+  sat_time_s: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1010 max=1.504108600e+00
+  profile_window_overshoot [h0]: positive_rows=214 max=5.160000000e-01
+  profile_min_ratio: median=0.333479264 p10=0.292745315 p90=1.000000000 n=1010 min=2.701564138e-01
+C profile diagnostics:
+  peak_rate_demand: median=1.716150329 p10=0.662440794 p90=4.501652938 n=1010 max=7.370143666e+00
+  sat_time_s: median=1.660456967 p10=0.000000000 p90=3.900119172 n=1010 max=6.393115411e+00
+  profile_window_overshoot [h0]: positive_rows=0 max=nan
+  profile_min_ratio: median=nan p10=nan p90=nan n=0 min=nan
+CR profile diagnostics:
+  peak_rate_demand: median=3.091634202 p10=0.864529822 p90=5.343832044 n=1010 max=7.756229976e+00
+  sat_time_s: median=2.313326700 p10=0.000000000 p90=4.042110825 n=1010 max=5.093481071e+00
+  profile_window_overshoot [h0]: positive_rows=0 max=nan
+  profile_min_ratio: median=nan p10=nan p90=nan n=0 min=nan
+B_eq profile diagnostics:
+  peak_rate_demand: median=0.640771789 p10=0.447181433 p90=0.955949403 n=1010 max=3.660839787e+00
+  sat_time_s: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1010 max=2.926881771e+00
+  profile_window_overshoot [h0]: positive_rows=108 max=8.953911728e-01
+  profile_min_ratio: median=0.419761281 p10=0.334796076 p90=1.000000000 n=1005 min=2.817772446e-01
+C_eq profile diagnostics:
+  peak_rate_demand: median=1.660731734 p10=0.602955855 p90=4.289797744 n=1010 max=7.200499813e+00
+  sat_time_s: median=1.470591902 p10=0.000000000 p90=3.782083465 n=1010 max=5.002383482e+00
+  profile_window_overshoot [h0]: positive_rows=0 max=nan
+  profile_min_ratio: median=nan p10=nan p90=nan n=0 min=nan
+CR_eq profile diagnostics:
+  peak_rate_demand: median=2.844443261 p10=0.773884221 p90=5.003760521 n=1010 max=7.646571286e+00
+  sat_time_s: median=2.185703266 p10=0.000000000 p90=3.993381523 n=1010 max=5.248392366e+00
+  profile_window_overshoot [h0]: positive_rows=0 max=nan
+  profile_min_ratio: median=nan p10=nan p90=nan n=0 min=nan
+Time: sequence_total_time=sum(T_settle), reconfiguration counted once; absolute clocks include each complete 30 s tail.
+Representative sequence:
+arm total_s failures max_torque_error_Nm
+M 109.123520382 0 6.233367514e-13
+M_max 122.317767269 0 6.512231742e-13
+A 136.683506609 0 5.429959962e-13
+B 112.357832242 0 5.853836601e-05
+C 156.555596997 0 1.628545916e+03
+CR 173.545428436 0 1.628545916e+03
+B_eq 109.908918545 0 9.114565505e-02
+C_eq 148.803208066 0 1.503279690e+03
+CR_eq 175.300880878 0 1.503279690e+03
+maneuver angle_deg M_T_settle_s M_max_T_settle_s A_T_settle_s B_T_settle_s C_T_settle_s CR_T_settle_s B_eq_T_settle_s C_eq_T_settle_s CR_eq_T_settle_s
+1 73.234649180 13.032115378 14.072081114 17.198060824 12.977320287 15.166527674 15.166527674 13.032115378 15.153550973 15.153550973
+2 55.109596752 9.554778716 12.696371370 11.748458450 10.833833257 18.110063886 13.572016955 9.554778716 16.952385785 13.733291596
+3 84.077806250 14.739514391 15.763455490 19.515115647 14.968007182 13.485901830 21.330861954 13.692316840 13.692316840 21.537516980
+4 50.042441546 11.146774063 12.193971614 14.475571116 12.444201859 16.647387270 13.132062588 12.455771002 16.917053130 13.132380446
+5 51.454780995 7.396962327 7.396962327 8.001226885 7.386378789 15.586378789 15.130396553 7.396962327 15.673564754 15.058610622
+6 30.746779409 6.808235897 7.787961379 7.130064125 6.344782326 7.420578990 12.814788465 5.761038346 9.879237613 13.414072401
+7 62.918800488 13.464547844 13.141084566 16.303720010 11.894259297 17.555086166 21.212691297 12.417350293 12.387401794 21.084514383
+8 75.057654980 12.616687871 15.758280524 16.043741413 13.756064048 16.628231089 19.551341803 13.925684810 12.616687871 19.661394945
+9 89.112721422 12.370189466 15.513809845 16.715517268 13.660882293 19.216293246 23.160594044 13.679186405 18.967510215 23.349398676
+10 51.439993564 7.993714427 7.993789039 9.552030870 8.092102905 16.739148057 18.474147103 7.993714427 16.563499091 19.176149857
+Representative M/A=0.798366409
+Representative M/B=0.971214184
+Representative M/C=0.697027270
+Representative M/CR=0.628789369
+Monte Carlo (finite time statistics exclude unsettled sequences; failures are retained):
+Inertia redraws: sequences=39 of 100 simulated MC sequences; max_attempts=5. Full 100-input sample (sampling only): redrawn_sequences=39; max_attempts=5.
+Inertia sampling: retain the v3 main RNG stream; reject only triangle-inequality violations and resample with default_rng([SEED, sequence_id]) until I1+I2>I3.
+M: total_s median=164.624092642 p10=149.860254378 p90=176.746799831 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=0; unexecuted=0
+  max_torque_error: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=6.629881571e-13
+  max_tracking_error_deg: median=0.472803094 p10=0.234840292 p90=0.766250701 n=1000 max=1.361705862e+00
+  sat_fraction: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=0.000000000e+00
+  plan_time_s: median=2.185093725 p10=2.002660349 p90=3.337514155 n=1000 max=5.656717013e+00
+  end_family_distance: median=0.000000115 p10=0.000000043 p90=0.000000487 n=1000 max=1.393328970e-06
+  reconf_min_sigma=1.300396073e-03; reconf_max_attitude_error_deg=1.898866824e-05; a_cap_exceeds_cone=0; rate_limited=302; exception_rays=0
+M_max: total_s median=174.760232578 p10=158.530200153 p90=185.768571662 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=0; unexecuted=0
+  max_torque_error: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=7.449863540e-13
+  max_tracking_error_deg: median=0.476317814 p10=0.235824966 p90=0.767371100 n=1000 max=1.361705802e+00
+  sat_fraction: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=0.000000000e+00
+  plan_time_s: median=1.229811941 p10=1.128536401 p90=1.885739631 n=1000 max=3.282778898e+00
+  end_family_distance: median=0.000000115 p10=0.000000044 p90=0.000000490 n=1000 max=1.391278660e-06
+  reconf_min_sigma=1.300396073e-03; reconf_max_attitude_error_deg=3.441659264e-05; a_cap_exceeds_cone=0; rate_limited=312; exception_rays=0
+A: total_s median=185.202287065 p10=164.286983153 p90=201.476851724 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=0; unexecuted=0
+  max_torque_error: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=6.476471336e-13
+  max_tracking_error_deg: median=0.319801796 p10=0.164698215 p90=0.590736405 n=1000 max=1.086071204e+00
+  sat_fraction: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=0.000000000e+00
+  plan_time_s: median=2.178841576 p10=1.991347368 p90=3.337003730 n=1000 max=5.656235006e+00
+  end_family_distance: median=0.000000092 p10=0.000000035 p90=0.000000387 n=1000 max=1.209013574e-06
+  reconf_min_sigma=1.300396073e-03; reconf_max_attitude_error_deg=1.717965567e-05; a_cap_exceeds_cone=0; rate_limited=97; exception_rays=0
+B: total_s median=166.818646001 p10=150.646057641 p90=178.759004302 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=42; unexecuted=0
+  max_torque_error: median=0.000037854 p10=0.000002596 p90=0.000161100 n=1000 max=1.533378089e+02
+  max_tracking_error_deg: median=0.476410253 p10=0.231276797 p90=0.766978534 n=1000 max=1.422057162e+00
+  sat_fraction: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=4.131623408e-02
+  plan_time_s: median=11.636445340 p10=9.622928679 p90=17.770184868 n=1000 max=2.310828269e+01
+  end_family_distance: median=1.570796327 p10=0.000000072 p90=1.570796327 n=1000 max=1.570796327e+00
+  reconf_min_sigma=3.294744475e-11; reconf_max_attitude_error_deg=1.989921418e-05; a_cap_exceeds_cone=0; rate_limited=281; exception_rays=0
+C: total_s median=168.094859970 p10=152.411117204 p90=178.939907889 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=811; unexecuted=0
+  max_torque_error: median=378.250458147 p10=0.000071455 p90=1154.805816906 n=1000 max=1.928651570e+03
+  max_tracking_error_deg: median=1.000373847 p10=0.333672440 p90=4.622768242 n=1000 max=1.335686182e+01
+  sat_fraction: median=0.040612615 p10=0.000000000 p90=0.096551707 n=1000 max=1.559344245e-01
+  max_torque_error_unsat: median=0.074827927 p10=0.000071455 p90=623.205385400 n=1000 max=1.582465893e+03
+  plan_time_s: median=0.179479224 p10=0.118580519 p90=13.113172472 n=1000 max=4.608373665e+01
+  end_family_distance: median=2.185154424 p10=0.463663121 p90=2.976193643 n=1000 max=3.139660629e+00
+  reconf_min_sigma=nan; reconf_max_attitude_error_deg=nan; a_cap_exceeds_cone=0; rate_limited=330; exception_rays=0
+CR: total_s median=185.819873992 p10=168.665041362 p90=199.224288273 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=964; unexecuted=0
+  max_torque_error: median=822.894753606 p10=0.720287954 p90=1295.090473248 n=1000 max=2.016744508e+03
+  max_tracking_error_deg: median=2.868076630 p10=0.459161662 p90=5.750439862 n=1000 max=1.389104189e+01
+  sat_fraction: median=0.057219936 p10=0.000000000 p90=0.100826622 n=1000 max=1.218268934e-01
+  max_torque_error_unsat: median=0.745298867 p10=0.003735111 p90=964.441087782 n=1000 max=1.705523281e+03
+  plan_time_s: median=0.179769669 p10=0.118779198 p90=13.113301262 n=1000 max=4.608377783e+01
+  end_family_distance: median=1.838351016 p10=0.000000231 p90=2.997510320 n=1000 max=3.141036959e+00
+  reconf_min_sigma=3.186656311e-10; reconf_max_attitude_error_deg=1.610418748e-02; a_cap_exceeds_cone=0; rate_limited=330; exception_rays=0
+B_eq: total_s median=166.656539764 p10=151.719030031 p90=178.034000422 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=70; unexecuted=0
+  max_torque_error: median=0.000037719 p10=0.000002061 p90=0.000226162 n=1000 max=7.858061368e+02
+  max_tracking_error_deg: median=0.475899196 p10=0.235427652 p90=0.775277576 n=1000 max=1.663501168e+00
+  sat_fraction: median=0.000000000 p10=0.000000000 p90=0.000000000 n=1000 max=8.109648934e-02
+  plan_time_s: median=13.688677717 p10=11.796091804 p90=20.995017598 n=1000 max=2.659720685e+01
+  end_family_distance: median=1.570796327 p10=0.000000072 p90=1.570796327 n=1000 max=1.570796327e+00
+  reconf_min_sigma=5.620935008e-11; reconf_max_attitude_error_deg=2.139122392e-05; a_cap_exceeds_cone=0; rate_limited=302; exception_rays=0
+C_eq: total_s median=169.403350409 p10=153.171876507 p90=178.991478096 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=788; unexecuted=0
+  max_torque_error: median=340.313047601 p10=0.000038771 p90=1127.928821958 n=1000 max=1.742526158e+03
+  max_tracking_error_deg: median=0.887455840 p10=0.318348208 p90=4.460611211 n=1000 max=1.357837400e+01
+  sat_fraction: median=0.036194366 p10=0.000000000 p90=0.092235955 n=1000 max=1.303391325e-01
+  max_torque_error_unsat: median=0.148735110 p10=0.000038771 p90=453.957240536 n=1000 max=1.742362995e+03
+  plan_time_s: median=3.300328977 p10=2.206745647 p90=15.502603105 n=1000 max=4.904726841e+01
+  end_family_distance: median=2.141052893 p10=0.442016481 p90=2.981443734 n=1000 max=3.141082052e+00
+  reconf_min_sigma=nan; reconf_max_attitude_error_deg=nan; a_cap_exceeds_cone=0; rate_limited=302; exception_rays=0
+CR_eq: total_s median=185.665223482 p10=168.552671946 p90=199.938283549 n=100 excluded_sequences=0; failures=0; torque_error_nonzero=963; unexecuted=0
+  max_torque_error: median=712.132356314 p10=0.259029894 p90=1264.335197103 n=1000 max=1.711265413e+03
+  max_tracking_error_deg: median=2.283667000 p10=0.423906481 p90=5.568073154 n=1000 max=1.381712351e+01
+  sat_fraction: median=0.053182919 p10=0.000000000 p90=0.100056605 n=1000 max=1.238798237e-01
+  max_torque_error_unsat: median=1.273744006 p10=0.006047121 p90=941.208187664 n=1000 max=1.596043284e+03
+  plan_time_s: median=3.300422629 p10=2.206958684 p90=15.503741098 n=1000 max=4.904738023e+01
+  end_family_distance: median=1.816040407 p10=0.000000219 p90=2.994935310 n=1000 max=3.141561739e+00
+  reconf_min_sigma=2.774595870e-11; reconf_max_attitude_error_deg=2.166702791e-02; a_cap_exceeds_cone=0; rate_limited=302; exception_rays=0
+Prespecified paired sequence gain g=1-sum(T_left)/sum(T_right), Monte Carlo, both settled:
+Sample sequences 1-100: available_sequences=100.
+M vs A: median=0.106381821 p10=0.080672557 p90=0.133469764 n=100 excluded_sequences=0 M_failed_maneuvers=0
+M_max vs A: median=0.061374770 p10=0.020394513 p90=0.091201943 n=100 excluded_sequences=0 M_failed_maneuvers=0 M_max_failed_maneuvers=0
+M vs M_max: median=0.051292982 p10=0.026321891 p90=0.076219174 n=100 excluded_sequences=0 M_failed_maneuvers=0
+M vs B: median=0.009145899 p10=-0.008337882 p90=0.024314879 n=100 excluded_sequences=0 M_failed_maneuvers=0
+M vs C: median=0.009769522 p10=-0.033598239 p90=0.054696082 n=100 excluded_sequences=0 M_failed_maneuvers=0
+M vs CR: median=0.111111104 p10=0.050716062 p90=0.163296703 n=100 excluded_sequences=0 M_failed_maneuvers=0
+Sample sequences 3-100: available_sequences=98.
+M vs A: median=0.106381821 p10=0.080600432 p90=0.133168336 n=98 excluded_sequences=0 M_failed_maneuvers=0
+M_max vs A: median=0.061374770 p10=0.023045516 p90=0.092481787 n=98 excluded_sequences=0 M_failed_maneuvers=0 M_max_failed_maneuvers=0
+M vs M_max: median=0.051070605 p10=0.026112700 p90=0.073227247 n=98 excluded_sequences=0 M_failed_maneuvers=0
+M vs B: median=0.009145899 p10=-0.007781179 p90=0.024426361 n=98 excluded_sequences=0 M_failed_maneuvers=0
+M vs C: median=0.009769522 p10=-0.034182003 p90=0.054131533 n=98 excluded_sequences=0 M_failed_maneuvers=0
+M vs CR: median=0.111111104 p10=0.050415233 p90=0.159604272 n=98 excluded_sequences=0 M_failed_maneuvers=0
+Auxiliary band=0.05 deg sequences 1-100 M vs A: median=0.102763006 p10=0.078225482 p90=0.128133675 n=100 excluded_sequences=0 M_failed_maneuvers=0
+Auxiliary band=0.05 deg sequences 3-100 M vs A: median=0.103051284 p10=0.078003455 p90=0.128190942 n=98 excluded_sequences=0 M_failed_maneuvers=0
+Auxiliary band=0.2 deg sequences 1-100 M vs A: median=0.108304982 p10=0.074945399 p90=0.136336162 n=100 excluded_sequences=0 M_failed_maneuvers=0
+Auxiliary band=0.2 deg sequences 3-100 M vs A: median=0.108304982 p10=0.075517400 p90=0.133519581 n=98 excluded_sequences=0 M_failed_maneuvers=0
+B all: stay_count=364 selected_maneuvers=1010 stay_fraction=0.360396040
+B representative: stay_count=3 selected_maneuvers=10 stay_fraction=0.300000000
+B monte_carlo: stay_count=361 selected_maneuvers=1000 stay_fraction=0.361000000
+B_eq all: stay_count=376 selected_maneuvers=1010 stay_fraction=0.372277228
+B_eq representative: stay_count=5 selected_maneuvers=10 stay_fraction=0.500000000
+B_eq monte_carlo: stay_count=371 selected_maneuvers=1000 stay_fraction=0.371000000
+M smaller-member selection (denominator: M maneuvers with a selected member):
+all: smaller_member_count=487 selected_maneuvers=1010 fraction=0.482178218; radius_over_best median=0.999635939 p10=0.983702982 p90=0.999987260 n=487 min=0.738151665
+representative: smaller_member_count=6 selected_maneuvers=10 fraction=0.600000000; radius_over_best median=0.999432478 p10=0.994762471 p90=0.999920808 n=6 min=0.991685085
+monte_carlo: smaller_member_count=481 selected_maneuvers=1000 fraction=0.481000000; radius_over_best median=0.999635939 p10=0.982725573 p90=0.999987268 n=481 min=0.738151665
+Angle breakdown, Monte Carlo paired maneuvers, both settled:
+[30,50) deg M vs A: median=0.060906326 p10=0.004097896 p90=0.113655246 n=319 excluded_maneuvers=0
+[30,50) deg M vs B: median=-0.000031358 p10=-0.069581375 p90=0.084984850 n=319 excluded_maneuvers=0
+[30,50) deg M vs C: median=-0.002989576 p10=-0.102198084 p90=0.172481569 n=319 excluded_maneuvers=0
+[30,50) deg M vs CR: median=0.126892826 p10=-0.047548248 p90=0.295761084 n=319 excluded_maneuvers=0
+[50,70) deg M vs A: median=0.107935187 p10=0.000000000 p90=0.158819888 n=332 excluded_maneuvers=0
+[50,70) deg M vs B: median=-0.000065366 p10=-0.069553409 p90=0.072917725 n=332 excluded_maneuvers=0
+[50,70) deg M vs C: median=-0.003747826 p10=-0.081223819 p90=0.142505114 n=332 excluded_maneuvers=0
+[50,70) deg M vs CR: median=0.100381496 p10=-0.048254664 p90=0.252729566 n=332 excluded_maneuvers=0
+[70,90] deg M vs A: median=0.152706596 p10=0.000660544 p90=0.197371793 n=349 excluded_maneuvers=0
+[70,90] deg M vs B: median=-0.000104320 p10=-0.058326183 p90=0.065474922 n=349 excluded_maneuvers=0
+[70,90] deg M vs C: median=-0.015308330 p10=-0.077476890 p90=0.145562580 n=349 excluded_maneuvers=0
+[70,90] deg M vs CR: median=0.084715272 p10=-0.051037047 p90=0.230722509 n=349 excluded_maneuvers=0
+Equal-limit comparison (X/M total-time ratio; maxima over all maneuvers in scope):
+representative B_eq/M: median=1.007197332 p10=1.007197332 p90=1.007197332 n=1 excluded_sequences=0; max_torque_error=9.114565505e-02 N m; max_tracking_error=6.928507409e-04 deg; failures=0
+representative C_eq/M: median=1.363621770 p10=1.363621770 p90=1.363621770 n=1 excluded_sequences=0; max_torque_error=1.503279690e+03 N m; max_tracking_error=8.191772263e+00 deg; failures=0
+representative CR_eq/M: median=1.606444516 p10=1.606444516 p90=1.606444516 n=1 excluded_sequences=0; max_torque_error=1.503279690e+03 N m; max_tracking_error=8.191772263e+00 deg; failures=0
+monte_carlo B_eq/M: median=1.007773925 p10=0.989854217 p90=1.025000465 n=100 excluded_sequences=0; max_torque_error=7.858061368e+02 N m; max_tracking_error=1.663501168e+00 deg; failures=0
+monte_carlo C_eq/M: median=1.014382314 p10=0.979466846 p90=1.062068623 n=100 excluded_sequences=0; max_torque_error=1.742526158e+03 N m; max_tracking_error=1.357837400e+01 deg; failures=0
+monte_carlo CR_eq/M: median=1.122954600 p10=1.056805704 p90=1.189322349 n=100 excluded_sequences=0; max_torque_error=1.711265413e+03 N m; max_tracking_error=1.381712351e+01 deg; failures=0
+Rows=9090; failures=0; unexecuted=0; unique_exception_rays=0; max_momentum_residual=2.100263608303e-06 h0
+Wall time: elapsed=24470.321 s; planning=22212.489 s; simulation=2246.588 s
+Assumptions: no state projection at return; residual pointing error is preserved when rebasing to the previous target. Return is exactly torque-free only on the H=0 lines; actual errors are measured.
+plan_time_s charges each arm the measured shared prerequisite computation, including M planning for equal-limit arms; shared costs are not summed to estimate wall time.
+B_eq applies B candidate selection to its own current delta using native B references; predicted_time_s records that selection objective. Its flown reference/cap are M's; radius_over_best compares the native B candidate radii. C-family candidate fields are blank.
+A with no eligible member retains the larger-cone member and a_cap_exceeds_cone=True. Equal predicted times use larger planning radius, then original candidate order for exact radius ties.
+Momentum residual uses accepted RK4 states/endpoints, including reconfiguration, not RK predictor stages.
+Numerical planning exceptions invalidate the affected cone/arm; subsequent unavailable states remain failure rows. Integration exceptions trigger individual row retries from the original states; nonfinite final states fail only that row.
