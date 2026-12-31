@@ -1,0 +1,25 @@
+map          slew 4 M3 gamma    -60 limit 3.056 env 3.148 peak 2.986 reor 1.05 ref 7.86 (env 7.83) settle 8.61 torque_err 4.99e-13 sat 0.00 rate 0.807 sigma_c 0.3383 track 0.000 line 2.8e-09 body_rate_limit False
+uniform      slew 4 M3 gamma    -60 limit 2.242 env 3.148 peak 2.240 reor 1.05 ref 8.27 (env 7.83) settle 9.03 torque_err 5.09e-13 sat 0.00 rate 0.728 sigma_c 0.7153 track 0.000 line 8.2e-12 body_rate_limit False
+single       slew 4 M3 gamma      0 limit 1.133 env 3.148 peak 1.132 reor 0.00 ref 12.33 (env 7.83) settle 12.04 torque_err 0.255 sat 0.00 rate 0.812 sigma_c 0.2022 track 0.000 line 4.3e-08 body_rate_limit False
+map_margin1  slew 4 M3 gamma    -60 limit 3.056 env 3.148 peak 3.085 reor 1.05 ref 7.86 (env 7.83) settle 15.38 torque_err 536 sat 1.14 rate 5.781 sigma_c 0.0470 track 0.916 line 4.7e-07 body_rate_limit False
+map_margins  slew 4 M3 gamma    -60 limit 2.534 env 3.148 peak 2.787 reor 1.05 ref 8.19 (env 7.83) settle 15.84 torque_err 7.4e-13 sat 0.00 rate 0.727 sigma_c 0.5339 track 0.571 line 6.9e-07 body_rate_limit False
+map          slew 5 M2 gamma   -120 limit 3.164 env 3.206 peak 3.164 reor 1.05 ref 11.45 (env 11.40) settle 12.21 torque_err 1.99e-09 sat 0.00 rate 0.823 sigma_c 0.2003 track 0.000 line 4.2e-08 body_rate_limit False
+uniform      slew 5 M2 gamma   -120 limit 2.242 env 3.206 peak 2.240 reor 1.05 ref 13.38 (env 11.40) settle 14.13 torque_err 4.53e-13 sat 0.00 rate 0.537 sigma_c 0.8165 track 0.000 line 8.8e-12 body_rate_limit False
+single       slew 5 M2 gamma      0 limit 1.258 env 3.206 peak 1.256 reor 0.00 ref 20.48 (env 11.40) settle 20.19 torque_err 0.628 sat 0.00 rate 0.808 sigma_c 0.2033 track 0.000 line 3.7e-08 body_rate_limit False
+map_margin1  slew 5 M2 gamma   -120 limit 3.164 env 3.206 peak 3.196 reor 1.05 ref 11.45 (env 11.40) settle 19.79 torque_err 663 sat 0.85 rate 6.315 sigma_c 0.0000 track 3.669 line 3e-06 body_rate_limit False
+map_margins  slew 5 M2 gamma   -120 limit 2.678 env 3.206 peak 2.978 reor 1.05 ref 12.22 (env 11.40) settle 20.30 torque_err 4.76e-13 sat 0.00 rate 0.651 sigma_c 0.5270 track 0.681 line 1e-06 body_rate_limit False
+map          slew 6 M2 gamma   -120 limit 2.966 env 3.114 peak 2.966 reor 0.00 ref 12.62 (env 12.34) settle 12.32 torque_err 1.44e-07 sat 0.00 rate 0.816 sigma_c 0.2006 track 0.000 line 6e-08 body_rate_limit False
+uniform      slew 6 M2 gamma   -120 limit 2.242 env 3.114 peak 2.240 reor 0.00 ref 14.53 (env 12.34) settle 14.23 torque_err 5.11e-13 sat 0.00 rate 0.800 sigma_c 0.6520 track 0.000 line 2.1e-11 body_rate_limit False
+single       slew 6 M2 gamma      0 limit 1.148 env 3.114 peak 1.148 reor 0.00 ref 24.43 (env 12.34) settle 24.13 torque_err 0.324 sat 0.00 rate 0.813 sigma_c 0.2006 track 0.000 line 3.3e-08 body_rate_limit False
+map_margin1  slew 6 M2 gamma     60 limit 2.964 env 3.114 peak 3.010 reor 0.00 ref 12.72 (env 12.34) settle 19.98 torque_err 536 sat 2.34 rate 5.234 sigma_c 0.0000 track 4.298 line 4e-06 body_rate_limit False
+map_margins  slew 6 M2 gamma   -120 limit 2.415 env 3.114 peak 2.684 reor 0.00 ref 14.29 (env 12.34) settle 20.71 torque_err 5.69e-13 sat 0.00 rate 0.781 sigma_c 0.5269 track 0.505 line 1e-06 body_rate_limit False
+total settling time map: 33.14 s
+total settling time uniform: 37.40 s
+total settling time single: 56.35 s
+total settling time map_margin1: 55.15 s
+total settling time map_margins: 56.85 s
+envelope reference times: 31.56 s; Map references 31.93 s
+PASS  part 1: Map settles, no saturation, torque error <= 1e-3 N m
+PASS  part 1: Map shorter than Uniform and Single
+PASS  part 2: margin 1 only saturates and sigma_c < 0.02 h0/rad in a slew
+PASS  part 2: margins 1-4 clean and back on the line

@@ -1,0 +1,13 @@
+method=sr_null slew=4 theta_deg=34.4263 T_settle=15.8355 reconfiguration_time=1.0472 cap=2.58609 max_torque_error=0.000802967 sat_time_s=0 peak_rate_demand=0.706397 min_sigma=0.552783 max_tracking_error_deg=0.574399 end_family_distance=1.5708 candidate=2 option=gamma start_time=0
+method=sr_null slew=5 theta_deg=70.1382 T_settle=21.5552 reconfiguration_time=2.35619 cap=2.70435 max_torque_error=7.31974e-05 sat_time_s=0 peak_rate_demand=0.797058 min_sigma=0.565991 max_tracking_error_deg=0.687 end_family_distance=1.5708 candidate=4 option=return_gamma start_time=39.2355
+method=sr_null slew=6 theta_deg=71.0199 T_settle=21.7492 reconfiguration_time=1.309 cap=2.53565 max_torque_error=0.000117849 sat_time_s=0 peak_rate_demand=0.932603 min_sigma=0.652052 max_tracking_error_deg=0.52157 end_family_distance=1.5708 candidate=1 option=return_gamma start_time=83.7507
+method=map slew=4 theta_deg=34.4263 T_settle=15.8384 reconfiguration_time=1.0472 cap=2.53364 max_torque_error=5.24263e-13 sat_time_s=0 peak_rate_demand=0.726577 min_sigma=0.570663 max_tracking_error_deg=0.570643 end_family_distance=6.92156e-07 candidate=None option= start_time=0
+method=gsr slew=4 theta_deg=34.4263 T_settle=17.9212 reconfiguration_time=0 cap=2.53364 max_torque_error=1130.56 sat_time_s=4.03197 peak_rate_demand=5.05578 min_sigma=0.0387958 max_tracking_error_deg=4.19106 end_family_distance=1.73863 candidate=None option= start_time=0
+method=map slew=5 theta_deg=70.1382 T_settle=20.3039 reconfiguration_time=1.0472 cap=2.67753 max_torque_error=4.76435e-13 sat_time_s=0 peak_rate_demand=0.650907 min_sigma=0.544701 max_tracking_error_deg=0.681431 end_family_distance=1.02995e-06 candidate=None option= start_time=39.2384
+method=gsr slew=5 theta_deg=70.1382 T_settle=20.6767 reconfiguration_time=0 cap=2.67753 max_torque_error=659.364 sat_time_s=2.41051 peak_rate_demand=2.48014 min_sigma=0.101015 max_tracking_error_deg=1.83618 end_family_distance=1.85046 candidate=None option= start_time=38.1912
+method=map slew=6 theta_deg=71.0199 T_settle=20.7126 reconfiguration_time=0 cap=2.41524 max_torque_error=6.42639e-13 sat_time_s=0 peak_rate_demand=0.780993 min_sigma=0.64833 max_tracking_error_deg=0.50455 end_family_distance=1.00273e-06 candidate=None option= start_time=82.5023
+method=gsr slew=6 theta_deg=71.0199 T_settle=20.7126 reconfiguration_time=0 cap=2.41524 max_torque_error=0.000544693 sat_time_s=0 peak_rate_demand=0.762918 min_sigma=0.623963 max_tracking_error_deg=0.504552 end_family_distance=1.82906 candidate=None option= start_time=80.4079
+total settling time map: 56.85 s
+total settling time sr_null: 59.14 s
+total settling time gsr: 59.31 s
+Map against T023 (map_margins), fields that differ: []

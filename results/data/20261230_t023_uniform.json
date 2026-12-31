@@ -1,0 +1,10 @@
+{
+ "uniform_limit_h0": 2.2419891039670166,
+ "direction": [
+  0.0,
+  0.816496580927726,
+  0.5773502691896258
+ ],
+ "points": 20004,
+ "definition": "min over directions of the larger r_sigma* of the two members of the nearest mode (sigma*=0.2 h0/rad); 20000 Fibonacci points with z>=0 and the four gimbal axes"
+}
